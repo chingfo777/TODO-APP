@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        .completed { text-decoration: line-through; color: gray; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+        .btn { text-decoration: none; padding: 5px 10px; border-radius: 4px; color: white; font-size: 12px; }
+        .btn-done { background: green; }
+        .btn-del { background: red; }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Task Manager App</h2>
+
+        <!-- Task Input Form -->
+        <form action="/add" method="POST">
+            <input type="text" name="title" placeholder="নতুন কাজের নাম লিখুন..." required>
+            <select name="category">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+            </select>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <hr>
+
+        <!-- Task List -->
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <span class="{{ 'completed' if task.is_completed else '' }}">
+                    <strong>[{{ task.category }}]</strong> {{ task.title }}
+                </span>
+                <div>
+                    <a href="/toggle/{{ task.id }}" class="btn btn-done">
+                        {{ 'Undo' if task.is_completed else 'Done' }}
+                    </a>
+                    <a href="/delete/{{ task.id }}" class="btn btn-del">Delete</a>
+                </div>
+            </li>
+            {% else %}
+            <p>কোনো টাস্ক পাওয়া যায়নি। নতুন টাস্ক যোগ করুন!</p>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
